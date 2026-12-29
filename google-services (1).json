@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "197096736626",
+    "project_id": "bahon-f3b99",
+    "storage_bucket": "bahon-f3b99.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:197096736626:android:c39996f53c6f7dc43fffeb",
+        "android_client_info": {
+          "package_name": "com.maruf90Hossain.bahon"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxuj8KvX-SOp0jETjnsgNo5mZEPUntdmo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
