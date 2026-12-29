@@ -1,0 +1,199 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated participant profile stored per user UID with PII restricted to the owner and admins.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Participant display name." },
+        "phone": { "type": "string", "description": "Optional Bangladesh phone number." },
+        "role": { "type": "string", "enum": ["customer", "driver"], "description": "Active marketplace role (admin privilege is verified strictly server-side)." },
+        "defaultArea": { "type": "string", "description": "Preferred Bangladesh area or district." },
+        "homeDivision": { "type": "string", "description": "Optional home division." },
+        "homeDistrict": { "type": "string", "description": "Optional home district." },
+        "email": { "type": "string", "description": "Optional email address from Google Sign-In." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "role", "defaultArea", "createdAt", "updatedAt"]
+    },
+    "LocationNode": {
+      "title": "LocationNode",
+      "description": "Dynamic administrative location record managed by Admins so new upazilas, unions, and areas can be added without code changes.",
+      "type": "object",
+      "properties": {
+        "level": { "type": "string", "enum": ["division", "district", "upazila", "union", "area"] },
+        "nameEn": { "type": "string" },
+        "nameBn": { "type": "string" },
+        "parentId": { "type": "string" },
+        "divisionName": { "type": "string" },
+        "districtName": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["level", "nameEn", "nameBn", "divisionName", "districtName", "active", "createdAt", "updatedAt"]
+    },
+    "DriverListing": {
+      "title": "DriverListing",
+      "description": "Available vehicle driver or room host listing supporting specific service areas or nationwide coverage.",
+      "type": "object",
+      "properties": {
+        "driverId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "vehicleLabel": { "type": "string" },
+        "truckNumber": { "type": "string" },
+        "vehicleType": { "type": "string", "enum": ["van", "pickup", "mini_truck"] },
+        "serviceCategory": { "type": "string", "enum": ["vehicle", "room", "both"] },
+        "baseArea": { "type": "string" },
+        "serviceDivision": { "type": "string" },
+        "serviceDistrict": { "type": "string" },
+        "serviceAreas": { "type": "array" },
+        "nationwideService": { "type": "boolean" },
+        "capacityKg": { "type": "integer" },
+        "rating": { "type": "number" },
+        "completedTrips": { "type": "integer" },
+        "available": { "type": "boolean" },
+        "baseFareBdt": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["driverId", "displayName", "vehicleLabel", "truckNumber", "vehicleType", "baseArea", "capacityKg", "rating", "completedTrips", "available", "baseFareBdt", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Nationwide vehicle or room rental booking across all 8 divisions and 64 districts of Bangladesh.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "assignedDriverId": { "type": "string" },
+        "assignedDriverName": { "type": "string" },
+        "serviceCategory": { "type": "string", "enum": ["vehicle", "room"] },
+        "pickupDivision": { "type": "string" },
+        "pickupDistrict": { "type": "string" },
+        "pickupUpazila": { "type": "string" },
+        "pickupUnion": { "type": "string" },
+        "pickupArea": { "type": "string" },
+        "pickupDetail": { "type": "string" },
+        "dropDivision": { "type": "string" },
+        "dropDistrict": { "type": "string" },
+        "dropUpazila": { "type": "string" },
+        "dropUnion": { "type": "string" },
+        "dropArea": { "type": "string" },
+        "dropDetail": { "type": "string" },
+        "vehicleType": { "type": "string", "enum": ["van", "pickup", "mini_truck"] },
+        "roomType": { "type": "string", "enum": ["single_room", "family_flat", "hotel_room", "mess_seat", "guest_house"] },
+        "guestCount": { "type": "integer" },
+        "nightsCount": { "type": "integer" },
+        "cargoDescription": { "type": "string" },
+        "weightKg": { "type": "integer" },
+        "budgetBdt": { "type": "integer" },
+        "agreedFareBdt": { "type": "integer" },
+        "advancePaidBdt": { "type": "integer" },
+        "driverPayoutBdt": { "type": "integer" },
+        "status": { "type": "string", "enum": ["open", "assigned", "in_transit", "completed", "cancelled"] },
+        "scheduledNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "customerName", "pickupArea", "pickupDetail", "dropArea", "dropDetail", "vehicleType", "cargoDescription", "weightKg", "budgetBdt", "status", "createdAt", "updatedAt"]
+    },
+    "BookingOffer": {
+      "title": "BookingOffer",
+      "description": "Competitive fare bid submitted by a driver/host strictly on an open booking.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "vehicleLabel": { "type": "string" },
+        "offerAmountBdt": { "type": "integer" },
+        "etaMinutes": { "type": "integer" },
+        "note": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected", "withdrawn"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "customerId", "driverId", "driverName", "vehicleLabel", "offerAmountBdt", "etaMinutes", "status", "createdAt", "updatedAt"]
+    },
+    "CargoTransaction": {
+      "title": "CargoTransaction",
+      "description": "Payment ledger supporting advance, remaining balance, full fare, driver payout, and admin verification.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "amountBdt": { "type": "integer" },
+        "paymentStage": { "type": "string", "enum": ["advance", "remaining", "full", "driver_payout"] },
+        "paymentMethod": { "type": "string", "enum": ["cash_on_delivery", "bkash_reference", "nagad_reference"] },
+        "referenceCode": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "paid"] },
+        "verified": { "type": "boolean" },
+        "verifiedBy": { "type": "string" },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "routeSummary": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "customerId", "driverId", "amountBdt", "paymentMethod", "status", "routeSummary", "createdAt", "updatedAt"]
+    },
+    "BookingNotification": {
+      "title": "BookingNotification",
+      "description": "In-app booking alert routed to matching available drivers based on location and service category.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "bodyEn": { "type": "string" },
+        "bodyBn": { "type": "string" },
+        "serviceCategory": { "type": "string", "enum": ["vehicle", "room"] },
+        "districtName": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "senderId", "bookingId", "titleEn", "titleBn", "bodyEn", "bodyBn", "serviceCategory", "districtName", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "type": "object" },
+      "description": "Admin role registry read-only for clients."
+    },
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private participant profiles."
+    },
+    "/locations/{locationId}": {
+      "schema": { "$ref": "#/entities/LocationNode" },
+      "description": "Dynamic nationwide Bangladesh locations readable by signed-in users; managed by admins."
+    },
+    "/drivers/{driverId}": {
+      "schema": { "$ref": "#/entities/DriverListing" },
+      "description": "Available vehicle/room provider listings with service areas or nationwide mode."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Nationwide vehicle and room rental bookings."
+    },
+    "/booking_offers/{offerId}": {
+      "schema": { "$ref": "#/entities/BookingOffer" },
+      "description": "Driver/host fare offers on open bookings."
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/CargoTransaction" },
+      "description": "Advance, remaining balance, driver payout, and admin-verified payment ledger."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/BookingNotification" },
+      "description": "In-app booking notifications sent to matching available drivers."
+    }
+  }
+}

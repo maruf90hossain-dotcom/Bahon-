@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Bahon</string>
+    <string name="brand_tagline">বাহন · সারা বাংলাদেশে গাড়ি ও রুম ভাড়া</string>
+    <string name="auth_headline">Nationwide vehicle &amp; room rental</string>
+    <string name="auth_subhead">বাংলাদেশের ৮ বিভাগ ও ৬৪ জেলায় যেকোনো স্থান থেকে গাড়ি ও রুম বুক করুন এবং সরাসরি প্রস্তাব পান।</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="nav_book">বুকিং</string>
+    <string name="nav_trips">ট্রিপ</string>
+    <string name="nav_drivers">চালক/হোস্ট</string>
+    <string name="nav_ledger">লেনদেন</string>
+    <string name="nav_admin">অ্যাডমিন</string>
+    <string name="book_cargo_cta">গাড়ি বুক করুন</string>
+    <string name="cd_brand_logo">Bahon logo</string>
+    <string name="cd_corridor_hero">Nationwide vehicle and room booking hero banner</string>
+    <string name="cd_vehicle_van">Cargo van illustration</string>
+    <string name="cd_vehicle_pickup">Pickup truck illustration</string>
+    <string name="cd_vehicle_minitruck">Mini-truck illustration</string>
+    <string name="cd_close">Close dialog</string>
+    <string name="cd_swap_route">Swap pickup and drop-off hubs</string>
+    <string name="cd_retry">Retry loading</string>
+    <string name="cd_notifications">Open notifications</string>
+    <string name="cd_language_toggle">Toggle Bangla or English language</string>
+</resources>

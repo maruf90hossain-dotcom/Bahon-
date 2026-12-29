@@ -1,0 +1,6 @@
+{
+  "name": "Bahon",
+  "description": "Book local cargo vans, pickups, and mini-trucks across Narayanganj, Godenail, Signboard, Fatullah, and Dhaka.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
