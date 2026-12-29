@@ -33,7 +33,7 @@ android {
       keyPassword = System.getenv("KEY_PASSWORD")
     }
     create("debugConfig") {
-      storeFile = null|
+      storeFile = null
       storePassword = "android"
       keyAlias = "androiddebugkey"
       keyPassword = "android"
